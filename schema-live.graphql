@@ -1,0 +1,2884 @@
+schema {
+  query: Query
+  mutation: Mutation
+}
+
+type AcademicCalendar @aws_api_key @aws_cognito_user_pools {
+  authority: AcademicCalendarAuthority!
+  calendarId: ID!
+  createdAt: AWSDateTime
+  date: AWSDateTime
+  description: String
+  fileUrl: String
+  program: AcademicCalendarProgram!
+  semester: String
+  title: String!
+  type: AcademicCalendarType!
+  updatedAt: AWSDateTime
+  year: String!
+}
+
+type AcademicCalendarConnection @aws_api_key @aws_cognito_user_pools {
+  items: [AcademicCalendar]
+  nextToken: String
+}
+
+type Accreditation @aws_api_key @aws_cognito_user_pools {
+  accreditationId: ID!
+  accreditedBy: String!
+  certificateUrl: String
+  createdAt: AWSDateTime
+  deptId: ID!
+  grade: String
+  name: String!
+  status: String
+  updatedAt: AWSDateTime
+  validFrom: String
+  validUntil: String
+}
+
+type AccreditationList @aws_api_key @aws_cognito_user_pools {
+  items: [Accreditation]
+  nextToken: String
+}
+
+#  Queries
+# Mutations
+# module: accreditations-management
+type AccreditationRecord @aws_api_key @aws_cognito_user_pools {
+  accreditationId: ID!
+  createdAt: AWSDateTime
+  createdBy: String
+  cycle: String
+  department: String
+  description: String
+  file_url: String!
+  order: Int
+  program: String
+  section: String
+  sub_section: String
+  sub_sub_section: String
+  title: String!
+  type: String!
+  updatedAt: AWSDateTime
+  year: String
+}
+
+type AccreditationRecordList @aws_api_key @aws_cognito_user_pools {
+  items: [AccreditationRecord]
+  nextToken: String
+}
+
+type Achievement @aws_api_key @aws_cognito_user_pools {
+  achievementId: ID!
+  createdAt: AWSDateTime
+  deptId: ID!
+  text: String!
+  type: String
+}
+
+type AchievementList @aws_api_key @aws_cognito_user_pools {
+  items: [Achievement]
+  nextToken: String
+}
+
+type AdmissionStep @aws_api_key @aws_cognito_user_pools {
+  createdAt: AWSDateTime
+  description: String
+  iconName: String
+  order: Int!
+  stepId: ID!
+  title: String!
+  updatedAt: AWSDateTime
+}
+
+type AdmissionsContact @aws_api_key @aws_cognito_user_pools {
+  contactId: ID!
+  email: String
+  name: String
+  officeLocation: String
+  phone: String
+  role: String!
+  updatedAt: AWSDateTime
+}
+
+type AdmissionsEnquiry @aws_cognito_user_pools {
+  createdAt: AWSDateTime
+  email: String!
+  enquiryId: ID!
+  message: String
+  name: String!
+  phone: String
+  program: String
+  status: EnquiryStatus!
+  updatedAt: AWSDateTime
+}
+
+#  ─── Singleton types ──────────────────────────────────────────────────────────
+type AdmissionsOverview @aws_api_key @aws_cognito_user_pools {
+  bannerUrl: String
+  description: String
+  headline: String
+  highlights: [String]
+  imageUrl: String
+  subheadline: String
+  updatedAt: AWSDateTime
+}
+
+type AdmissionsProgram @aws_api_key @aws_cognito_user_pools {
+  createdAt: AWSDateTime
+  description: String
+  duration: String
+  eligibility: String
+  level: String!
+  name: String!
+  order: Int
+  programId: ID!
+  seats: Int
+  updatedAt: AWSDateTime
+}
+
+#  ─── Queries ──────────────────────────────────────────────────────────────────
+# ─── Mutations ────────────────────────────────────────────────────────────────
+# module: alumni-management
+# ─── Alumni ───────────────────────────────────────────────────────────────────
+type Alumni @aws_api_key @aws_cognito_user_pools {
+  alumniId: ID!
+  batch: String!
+  company: String
+  createdAt: AWSDateTime
+  department: String
+  designation: String
+  email: String
+  image: String
+  linkedin: String
+  location: String
+  name: String!
+  updatedAt: AWSDateTime
+}
+
+#  ─── CommitteeMember ──────────────────────────────────────────────────────────
+type AlumniCommitteeMember @aws_api_key @aws_cognito_user_pools {
+  createdAt: AWSDateTime
+  department: String
+  designation: String
+  memberId: ID!
+  name: String!
+  order: Int
+  organization: String
+  profileImage: String
+  roleType: String
+  updatedAt: AWSDateTime
+}
+
+type AlumniCommitteeMemberList @aws_api_key @aws_cognito_user_pools {
+  items: [AlumniCommitteeMember]
+  nextToken: String
+}
+
+#  ─── AlumniContact ────────────────────────────────────────────────────────────
+type AlumniContact @aws_api_key @aws_cognito_user_pools {
+  contactId: ID!
+  createdAt: AWSDateTime
+  department: String
+  designation: String
+  email: String
+  name: String!
+  roleType: String
+  updatedAt: AWSDateTime
+}
+
+type AlumniContactList @aws_api_key @aws_cognito_user_pools {
+  items: [AlumniContact]
+  nextToken: String
+}
+
+#  ─── Coordinator ──────────────────────────────────────────────────────────────
+type AlumniCoordinator @aws_api_key @aws_cognito_user_pools {
+  coordinatorId: ID!
+  createdAt: AWSDateTime
+  department: String
+  email: String
+  isActive: Boolean
+  name: String!
+  roleType: String
+  updatedAt: AWSDateTime
+}
+
+type AlumniCoordinatorList @aws_api_key @aws_cognito_user_pools {
+  items: [AlumniCoordinator]
+  nextToken: String
+}
+
+#  ─── DeanMessage ──────────────────────────────────────────────────────────────
+type AlumniDeanMessage @aws_api_key @aws_cognito_user_pools {
+  department: String
+  designation: String
+  image: String
+  isActive: Boolean
+  message: String
+  messageId: ID
+  name: String
+  role: String
+  updatedAt: AWSDateTime
+}
+
+#  ─── AlumniEvent ──────────────────────────────────────────────────────────────
+type AlumniEvent @aws_api_key @aws_cognito_user_pools {
+  createdAt: AWSDateTime
+  date: String
+  department: String
+  description: String
+  eventId: ID!
+  image: String
+  location: String
+  status: String!
+  time: String
+  title: String!
+  updatedAt: AWSDateTime
+}
+
+type AlumniEventList @aws_api_key @aws_cognito_user_pools {
+  items: [AlumniEvent]
+  nextToken: String
+}
+
+type AlumniList @aws_api_key @aws_cognito_user_pools {
+  items: [Alumni]
+  nextToken: String
+}
+
+#  ─── RegistrationSettings ─────────────────────────────────────────────────────
+type AlumniRegistrationSettings @aws_api_key @aws_cognito_user_pools {
+  description: String
+  registrationLink: String
+  settingsId: ID
+  title: String
+  updatedAt: AWSDateTime
+}
+
+#  ─── TimelineEntry ────────────────────────────────────────────────────────────
+type AlumniTimelineEntry @aws_api_key @aws_cognito_user_pools {
+  createdAt: AWSDateTime
+  description: String
+  entryId: ID!
+  isActive: Boolean
+  order: Int
+  title: String!
+  updatedAt: AWSDateTime
+  year: String!
+}
+
+type AlumniTimelineEntryList @aws_api_key @aws_cognito_user_pools {
+  items: [AlumniTimelineEntry]
+  nextToken: String
+}
+
+#  ─── VisionMission ────────────────────────────────────────────────────────────
+type AlumniVisionMission @aws_api_key @aws_cognito_user_pools {
+  documentId: ID
+  mission: String
+  objectives: String
+  updatedAt: AWSDateTime
+  vision: String
+}
+
+#  module: audit-log
+type AuditEntry {
+  action: String!
+  actor_email: String
+  actor_id: String
+  after: AWSJSON
+  before: AWSJSON
+  createdAt: AWSDateTime
+  entry_id: ID!
+  #  Frontend-facing camelCase aliases
+  id: ID
+  ipAddress: String
+  metadata: AWSJSON
+  resourceId: String
+  resourceType: String
+  resource_id: String
+  resource_type: String
+  severity: String
+  tenant_id: ID!
+  timestamp: AWSDateTime
+  userId: String
+  userName: String
+}
+
+type AuditEntryConnection {
+  items: [AuditEntry!]!
+  nextCursor: String
+  pageInfo: PageInfo
+}
+
+type AuditStatement @aws_api_key @aws_cognito_user_pools {
+  auditId: ID!
+  createdAt: AWSDateTime
+  fileName: String
+  fileUrl: String!
+  title: String!
+  year: String!
+}
+
+type ChannelPreference {
+  email: Boolean
+  in_app: Boolean
+  push: Boolean
+}
+
+type CommitteeMember @aws_api_key @aws_cognito_user_pools {
+  committee: String
+  committeeMemberId: ID!
+  deptId: ID!
+  designation: String
+  name: String
+  order: Int
+}
+
+type CommitteeMemberList @aws_api_key @aws_cognito_user_pools {
+  items: [CommitteeMember]
+  nextToken: String
+}
+
+#  ─── Queries ──────────────────────────────────────────────────────────────────
+# ─── Mutations ────────────────────────────────────────────────────────────────
+# module: department-management
+type Department @aws_api_key @aws_cognito_user_pools {
+  createdAt: AWSDateTime
+  departmentId: ID!
+  description: String
+  established: Int
+  hod: String
+  imageUrl: String
+  name: String!
+  programTypes: [String]
+  shortName: String!
+  status: String
+  tenantId: ID!
+  totalFaculty: Int
+  totalStudents: Int
+  updatedAt: AWSDateTime
+}
+
+type DepartmentActivityLog @aws_api_key @aws_cognito_user_pools {
+  createdAt: AWSDateTime
+  createdBy: String
+  deptActivityLogId: ID!
+  deptId: ID!
+  text: String!
+}
+
+type DepartmentActivityLogList @aws_api_key @aws_cognito_user_pools {
+  items: [DepartmentActivityLog]
+  nextToken: String
+}
+
+type DepartmentList @aws_api_key @aws_cognito_user_pools {
+  items: [Department]
+  nextToken: String
+}
+
+type DeptAbout @aws_api_key @aws_cognito_user_pools {
+  deptId: ID!
+  mission: String
+  updatedAt: AWSDateTime
+  vision: String
+}
+
+type DeptActivity @aws_api_key @aws_cognito_user_pools {
+  createdAt: AWSDateTime
+  date: String
+  deptActivityId: ID!
+  deptId: ID!
+  description: String
+  name: String!
+  organizer: String
+  participants: Int
+  type: String
+  venue: String
+}
+
+type DeptActivityList @aws_api_key @aws_cognito_user_pools {
+  items: [DeptActivity]
+  nextToken: String
+}
+
+type DeptBatch @aws_api_key @aws_cognito_user_pools {
+  createdAt: AWSDateTime
+  deptBatchId: ID!
+  deptId: ID!
+  endYear: Int
+  name: String!
+  program: String
+  programType: String
+  startYear: Int
+}
+
+type DeptBatchList @aws_api_key @aws_cognito_user_pools {
+  items: [DeptBatch]
+  nextToken: String
+}
+
+#  module: dept-branding-management
+type DeptBranding {
+  copyrightText: String
+  departmentEmail: String
+  departmentFax: String
+  departmentLogoUrl: String
+  departmentPhone: String
+  departmentTitle: String
+  deptId: ID!
+  emailContact: String
+  fullAddress: String
+  hodEmail: String
+  hodPhone: String
+  linkedinUrl: String
+  mapLocationLink: String
+  twitterUrl: String
+  updatedAt: AWSDateTime
+  websiteCredits: String
+  youtubeUrl: String
+}
+
+#  module: dept-academics-management
+type DeptCourse @aws_api_key @aws_cognito_user_pools {
+  batch: String
+  code: String!
+  createdAt: AWSDateTime
+  credits: Int
+  deptCourseId: ID!
+  deptId: ID!
+  name: String!
+  program: String
+  programType: String
+  scheme: String
+  semester: Int
+  type: String
+  updatedAt: AWSDateTime
+}
+
+type DeptCourseList @aws_api_key @aws_cognito_user_pools {
+  items: [DeptCourse]
+  nextToken: String
+}
+
+#  module: dept-info-management
+type DeptIntroduction @aws_api_key @aws_cognito_user_pools {
+  departmentName: String
+  deptId: ID!
+  description: String
+  imageUrl: String
+  logoUrl: String
+  updatedAt: AWSDateTime
+}
+
+type DeptSection @aws_api_key @aws_cognito_user_pools {
+  batchName: String!
+  createdAt: AWSDateTime
+  deptId: ID!
+  deptSectionId: ID!
+  name: String!
+  programId: ID
+  semester: Int!
+}
+
+type DeptSectionList @aws_api_key @aws_cognito_user_pools {
+  items: [DeptSection]
+  nextToken: String
+}
+
+type DeptSlot @aws_api_key @aws_cognito_user_pools {
+  batch: String
+  courseCode: String!
+  courseName: String!
+  createdAt: AWSDateTime
+  day: String!
+  deptId: ID!
+  deptSlotId: ID!
+  facultyId: ID
+  period: Int!
+  program: String
+  programType: String
+  sectionId: ID!
+  type: String!
+  updatedAt: AWSDateTime
+}
+
+type DeptSlotList @aws_api_key @aws_cognito_user_pools {
+  items: [DeptSlot]
+  nextToken: String
+}
+
+#  module: dept-people-management
+type DeptStaff @aws_api_key @aws_cognito_user_pools {
+  createdAt: AWSDateTime
+  deptId: ID!
+  deptStaffId: ID!
+  designation: String!
+  imageUrl: String
+  name: String!
+  order: Int
+  staffType: String
+  updatedAt: AWSDateTime
+}
+
+type DeptStaffList @aws_api_key @aws_cognito_user_pools {
+  items: [DeptStaff]
+  nextToken: String
+}
+
+type DeptSwot @aws_api_key @aws_cognito_user_pools {
+  deptId: ID!
+  opportunities: [String]
+  strengths: [String]
+  threats: [String]
+  updatedAt: AWSDateTime
+  weaknesses: [String]
+}
+
+type DeptTimetable @aws_api_key @aws_cognito_user_pools {
+  academicYear: String
+  createdAt: AWSDateTime
+  deptId: ID!
+  deptTimetableId: ID!
+  fileUrl: String
+  section: String
+  semester: Int
+  uploadedAt: String
+}
+
+type DeptTimetableList @aws_api_key @aws_cognito_user_pools {
+  items: [DeptTimetable]
+  nextToken: String
+}
+
+type DesignationOptions @aws_api_key @aws_cognito_user_pools {
+  items: [String]
+}
+
+type DistinguishedAlumniList @aws_api_key @aws_cognito_user_pools {
+  items: [DistinguishedAlumnus]
+  nextToken: String
+}
+
+type DistinguishedAlumnus @aws_api_key @aws_cognito_user_pools {
+  achievement: String
+  batch: String
+  currentRole: String
+  deptId: ID!
+  distinguishedAlumnusId: ID!
+  imageUrl: String
+  linkedInUrl: String
+  name: String!
+  organization: String
+}
+
+type DownloadUrlResult {
+  download_url: String!
+}
+
+type EligibilityEntry @aws_api_key @aws_cognito_user_pools {
+  createdAt: AWSDateTime
+  description: String
+  entryId: ID!
+  order: Int
+  title: String!
+  updatedAt: AWSDateTime
+}
+
+type EnquiryCategory @aws_api_key @aws_cognito_user_pools {
+  categoryId: ID!
+  createdAt: AWSDateTime
+  description: String
+  title: String!
+  updatedAt: AWSDateTime
+}
+
+#  module: events-management
+type Event @aws_api_key @aws_cognito_user_pools {
+  approvalStatus: String!
+  createdAt: AWSDateTime
+  createdBy: String
+  date: String
+  department: String
+  deptId: ID
+  description: String
+  endDate: String
+  endTime: String
+  eventId: ID!
+  images: [String]
+  isMultiDay: Boolean
+  level: String!
+  pinned: Boolean
+  startDate: String
+  startTime: String
+  status: String!
+  time: String
+  title: String!
+  updatedAt: AWSDateTime
+  venue: String
+}
+
+type EventList @aws_api_key @aws_cognito_user_pools {
+  items: [Event]
+  nextToken: String
+}
+
+#  module: faculty-management
+type Faculty @aws_api_key @aws_cognito_user_pools {
+  createdAt: AWSDateTime
+  cvUrl: String
+  department: String
+  deptId: ID
+  designation: String
+  facultyId: ID!
+  name: String
+  order: Int
+  profileImage: String
+  status: String
+  updatedAt: AWSDateTime
+}
+
+type FacultyList @aws_api_key @aws_cognito_user_pools {
+  items: [Faculty]
+  nextToken: String
+}
+
+type FacultyRef @aws_api_key @aws_cognito_user_pools {
+  facultyId: ID
+  facultyName: String!
+}
+
+type FacultyResearchSummary @aws_api_key @aws_cognito_user_pools {
+  courseWorkCompleted: Boolean
+  createdAt: AWSDateTime
+  deptId: ID!
+  facultyId: ID!
+  facultyResearchSummaryId: ID!
+  finalThesisSubmitted: Boolean
+  guideDesignation: String
+  guideInstitution: String
+  guideName: String
+  guideType: String
+  prePhDVivaVoce: Boolean
+  remarks: String
+  researchArea: String
+  researchStatus: String
+  thesisDocumentUrl: String
+  thesisTitle: String
+  university: String
+  updatedAt: AWSDateTime
+  yearOfDegreeAwarded: Int
+  yearOfRegistration: Int
+}
+
+type FacultyResearchSummaryList @aws_api_key @aws_cognito_user_pools {
+  items: [FacultyResearchSummary]
+  nextToken: String
+}
+
+type FeeDocument @aws_api_key @aws_cognito_user_pools {
+  feeDocId: ID!
+  fileName: String
+  fileUrl: String!
+  title: String!
+  updatedAt: AWSDateTime
+  uploadedAt: AWSDateTime
+}
+
+type FileConnection {
+  items: [FileMetadata!]!
+  nextCursor: String
+  pageInfo: PageInfo
+}
+
+#  module: storage-management
+type FileMetadata {
+  created_at: AWSDateTime
+  entity_id: String
+  file_id: ID!
+  key: String!
+  mime_type: String
+  module: String
+  original_name: String
+  size_bytes: Int
+  tenant_id: ID!
+  uploaded_by: String
+}
+
+#  module: form-management
+type FormDefinition {
+  created_at: AWSDateTime
+  description: String
+  fields: [AWSJSON]
+  form_id: ID!
+  settings: AWSJSON
+  status: String
+  tenant_id: ID!
+  title: String!
+  version: Int
+}
+
+type FormDefinitionConnection {
+  items: [FormDefinition!]!
+  nextCursor: String
+  pageInfo: PageInfo
+}
+
+type FormSubmission {
+  form_id: ID!
+  responses: [AWSJSON]
+  status: String
+  submission_id: ID!
+  submitted_at: AWSDateTime
+  submitted_by: String
+  tenant_id: ID!
+}
+
+type FormSubmissionConnection {
+  items: [FormSubmission!]!
+  nextCursor: String
+  pageInfo: PageInfo
+}
+
+type ForumEvent @aws_api_key @aws_cognito_user_pools {
+  attachmentUrl: String
+  createdAt: AWSDateTime
+  deptId: ID!
+  description: String
+  forumEventId: ID!
+  title: String!
+}
+
+type ForumEventList @aws_api_key @aws_cognito_user_pools {
+  items: [ForumEvent]
+  nextToken: String
+}
+
+type ForumSection @aws_api_key @aws_cognito_user_pools {
+  createdAt: AWSDateTime
+  deptId: ID!
+  description: String
+  forumSectionId: ID
+  title: String!
+}
+
+type GalleryPhoto @aws_api_key @aws_cognito_user_pools {
+  capturedAt: String
+  category: String
+  createdAt: AWSDateTime
+  deptId: ID!
+  galleryPhotoId: ID!
+  imageUrl: String!
+  title: String
+}
+
+type GalleryPhotoList @aws_api_key @aws_cognito_user_pools {
+  items: [GalleryPhoto]
+  nextToken: String
+}
+
+type HodProfile @aws_api_key @aws_cognito_user_pools {
+  cvUrl: String
+  deptId: ID!
+  designation: String
+  email: String
+  experience: String
+  imageUrl: String
+  message: String
+  name: String
+  phone: String
+  profileSummary: String
+  qualification: String
+  specialization: String
+  title: String
+  updatedAt: AWSDateTime
+}
+
+type ImportantDate @aws_api_key @aws_cognito_user_pools {
+  category: String
+  createdAt: AWSDateTime
+  date: String!
+  dateId: ID!
+  description: String
+  event: String!
+  updatedAt: AWSDateTime
+}
+
+type InfoBlock @aws_api_key @aws_cognito_user_pools {
+  blockId: ID!
+  createdAt: AWSDateTime
+  description: String!
+  type: InfoBlockType!
+  updatedAt: AWSDateTime
+}
+
+type InnovativeTeaching @aws_api_key @aws_cognito_user_pools {
+  createdAt: AWSDateTime
+  deptId: ID!
+  description: String
+  faculties: [FacultyRef]
+  imageUrls: [String]
+  innovativeTeachingId: ID!
+  pdfUrl: String
+}
+
+type InnovativeTeachingList @aws_api_key @aws_cognito_user_pools {
+  items: [InnovativeTeaching]
+  nextToken: String
+}
+
+type InstituteSettings {
+  defaultCopyrightText: String
+  defaultWebsiteCredits: String
+  instituteLogoUrl: String
+  instituteName: String
+  tenantId: ID!
+  updatedAt: AWSDateTime
+}
+
+type LearningMaterial @aws_api_key @aws_cognito_user_pools {
+  courseCode: String
+  courseName: String
+  createdAt: AWSDateTime
+  deptId: ID!
+  fileUrl: String
+  learningMaterialId: ID!
+  title: String!
+  type: String
+  uploadedBy: String
+}
+
+type LearningMaterialList @aws_api_key @aws_cognito_user_pools {
+  items: [LearningMaterial]
+  nextToken: String
+}
+
+type Mutation {
+  _empty: String
+  approveEvent(eventId: ID!): Event
+  assignRole(role_id: String!, user_id: String!): MutationResponse
+  cancelEvent(eventId: ID!): Event
+  #  Academic Calendar
+  createAcademicCalendar(input: CreateAcademicCalendarInput!): AcademicCalendar
+  createAccreditation(input: CreateAccreditationInput!): Accreditation
+  createAccreditationRecord(input: CreateAccreditationRecordInput!): AccreditationRecord!
+  createAchievement(input: CreateAchievementInput!): Achievement
+  #  Steps
+  createAdmissionStep(input: CreateAdmissionStepInput!): AdmissionStep!
+  #  Programs
+  createAdmissionsProgram(input: CreateAdmissionsProgramInput!): AdmissionsProgram!
+  #  Alumni
+  createAlumni(input: CreateAlumniInput!): Alumni
+  #  Committee Members
+  createAlumniCommitteeMember(input: CreateAlumniCommitteeMemberInput!): AlumniCommitteeMember
+  #  Contacts
+  createAlumniContact(input: CreateAlumniContactInput!): AlumniContact
+  #  Coordinators
+  createAlumniCoordinator(input: CreateAlumniCoordinatorInput!): AlumniCoordinator
+  #  AlumniEvent
+  createAlumniEvent(input: CreateAlumniEventInput!): AlumniEvent
+  #  Timeline
+  createAlumniTimelineEntry(input: CreateAlumniTimelineEntryInput!): AlumniTimelineEntry
+  #  Audit Statements
+  createAuditStatement(input: CreateAuditStatementInput!): AuditStatement!
+  createCommitteeMember(input: CreateCommitteeMemberInput!): CommitteeMember
+  createDepartment(input: CreateDepartmentInput!): Department
+  createDepartmentActivity(input: CreateDepartmentActivityInput!): DepartmentActivityLog
+  createDeptActivity(input: CreateDeptActivityInput!): DeptActivity
+  createDeptBatch(input: CreateDeptBatchInput!): DeptBatch
+  createDeptCourse(input: CreateDeptCourseInput!): DeptCourse
+  createDeptSection(input: CreateDeptSectionInput!): DeptSection
+  createDeptSlot(input: CreateDeptSlotInput!): DeptSlot
+  createDeptStaff(input: CreateDeptStaffInput!): DeptStaff
+  createDeptTimetable(input: CreateDeptTimetableInput!): DeptTimetable
+  createDistinguishedAlumnus(input: CreateDistinguishedAlumnusInput!): DistinguishedAlumnus
+  #  Eligibility entries
+  createEligibilityEntry(input: CreateEligibilityEntryInput!): EligibilityEntry!
+  #  Enquiry Categories
+  createEnquiryCategory(input: CreateEnquiryCategoryInput!): EnquiryCategory!
+  createEvent(input: CreateEventInput!): Event
+  createFaculty(input: CreateFacultyInput!): Faculty
+  createFacultyResearchSummary(input: CreateFacultyResearchSummaryInput!): FacultyResearchSummary
+  #  Fee Documents
+  createFeeDocument(input: CreateFeeDocumentInput!): FeeDocument!
+  createForm(input: CreateFormInput!): FormDefinition
+  createForumEvent(input: CreateForumEventInput!): ForumEvent
+  createGalleryPhoto(input: CreateGalleryPhotoInput!): GalleryPhoto
+  #  Important Dates
+  createImportantDate(input: CreateImportantDateInput!): ImportantDate!
+  #  Info Blocks
+  createInfoBlock(input: CreateInfoBlockInput!): InfoBlock!
+  createInnovativeTeaching(input: CreateInnovativeTeachingInput!): InnovativeTeaching
+  createLearningMaterial(input: CreateLearningMaterialInput!): LearningMaterial
+  createNewsletter(input: CreateNewsletterInput!): Newsletter
+  createNotificationTemplate(input: CreateTemplateInput!): NotificationTemplate
+  #  PG Courses
+  createPGCourse(input: CreatePGCourseInput!): PGCourse!
+  createPatent(input: CreatePatentInput!): Patent
+  createPhdGuide(input: CreatePhdGuideInput!): PhdGuide
+  createPhdScholar(input: CreatePhdScholarInput!): PhdScholar
+  createPlacementOverview(input: CreatePlacementOverviewInput!): PlacementOverview
+  createProgramOutcome(input: CreateProgramOutcomeInput!): ProgramOutcome
+  #  Rank Holders
+  createRankHolder(input: CreateRankHolderInput!): RankHolder
+  createResearchGrant(input: CreateResearchGrantInput!): ResearchGrant
+  createResultAnalysis(input: CreateResultAnalysisInput!): ResultAnalysis
+  createRole(input: CreateRoleInput!): Role
+  #  Scheme Syllabus
+  createSchemeSyllabus(input: CreateSchemeSyllabusInput!): SchemeSyllabusEntry
+  #  Scholarships
+  createScholarship(input: CreateScholarshipInput!): Scholarship!
+  createSetting(input: CreateSettingInput!): Setting!
+  createStudentPlacement(input: CreateStudentPlacementInput!): StudentPlacement
+  createTenant(input: CreateTenantInput!): Tenant
+  #  UG Courses
+  createUGCourse(input: CreateUGCourseInput!): UGCourse!
+  deactivateUser(user_id: String!): MutationResponse
+  deleteAcademicCalendar(calendarId: ID!): AcademicCalendar
+  deleteAccreditation(accreditationId: ID!): Accreditation
+  deleteAccreditationRecord(accreditationId: ID!): AccreditationRecord!
+  deleteAchievement(achievementId: ID!): Achievement
+  deleteAdmissionStep(stepId: ID!): AdmissionStep!
+  deleteAdmissionsProgram(programId: ID!): AdmissionsProgram!
+  deleteAlumni(alumniId: ID!): Alumni
+  deleteAlumniCommitteeMember(memberId: ID!): AlumniCommitteeMember
+  deleteAlumniContact(contactId: ID!): AlumniContact
+  deleteAlumniCoordinator(coordinatorId: ID!): AlumniCoordinator
+  deleteAlumniEvent(eventId: ID!): AlumniEvent
+  deleteAlumniTimelineEntry(entryId: ID!): AlumniTimelineEntry
+  deleteAuditStatement(auditId: ID!): Boolean!
+  deleteCommitteeMember(committeeMemberId: ID!): CommitteeMember
+  deleteDepartment(departmentId: ID!): Department
+  deleteDepartmentActivity(deptActivityLogId: ID!): DepartmentActivityLog
+  deleteDeptActivity(deptActivityId: ID!): DeptActivity
+  deleteDeptBatch(deptBatchId: ID!): DeptBatch
+  deleteDeptCourse(deptCourseId: ID!): DeptCourse
+  deleteDeptSection(deptSectionId: ID!): DeptSection
+  deleteDeptSlot(deptSlotId: ID!): DeptSlot
+  deleteDeptStaff(deptStaffId: ID!): DeptStaff
+  deleteDeptTimetable(deptTimetableId: ID!): DeptTimetable
+  deleteDistinguishedAlumnus(distinguishedAlumnusId: ID!): DistinguishedAlumnus
+  deleteEligibilityEntry(entryId: ID!): EligibilityEntry!
+  deleteEnquiryCategory(categoryId: ID!): EnquiryCategory!
+  deleteEvent(eventId: ID!): Event
+  deleteFaculty(facultyId: ID!): Faculty
+  deleteFacultyResearchSummary(facultyResearchSummaryId: ID!): FacultyResearchSummary
+  deleteFeeDocument(feeDocId: ID!): Boolean!
+  deleteFile(file_id: ID!): MutationResponse
+  deleteForumEvent(forumEventId: ID!): ForumEvent
+  deleteGalleryPhoto(galleryPhotoId: ID!): GalleryPhoto
+  deleteImportantDate(dateId: ID!): ImportantDate!
+  deleteInfoBlock(blockId: ID!): InfoBlock!
+  deleteInnovativeTeaching(innovativeTeachingId: ID!): InnovativeTeaching
+  deleteLearningMaterial(learningMaterialId: ID!): LearningMaterial
+  deleteNewsletter(newsletterId: ID!): Newsletter
+  deletePGCourse(courseId: ID!): PGCourse!
+  deletePatent(patentId: ID!): Patent
+  deletePhdGuide(phdGuideId: ID!): PhdGuide
+  deletePhdScholar(phdScholarId: ID!): PhdScholar
+  deletePlacementOverview(placementOverviewId: ID!): PlacementOverview
+  deleteProgramOutcome(programOutcomeId: ID!): ProgramOutcome
+  deleteProspectus: Boolean!
+  deletePublicationProfile(publicationProfileId: ID!): PublicationProfile
+  deleteRankHolder(rankId: ID!): RankHolder
+  deleteResearchGrant(researchGrantId: ID!): ResearchGrant
+  deleteResultAnalysis(resultAnalysisId: ID!): ResultAnalysis
+  deleteSchemeSyllabus(syllabusId: ID!): SchemeSyllabusEntry
+  deleteScholarship(scholarshipId: ID!): Scholarship!
+  deleteSetting(key: String!): MutationResponse!
+  deleteStudentPlacement(studentPlacementId: ID!): StudentPlacement
+  deleteUGCourse(courseId: ID!): UGCourse!
+  getDownloadUrl(key: String!): DownloadUrlResult
+  getUploadUrl(entity_id: String, extension: String, module: String): UploadUrlResult
+  inviteUser(input: InviteUserInput!): MutationResponse
+  publishForm(form_id: ID!): FormDefinition
+  rejectEvent(eventId: ID!): Event
+  removeRole(role_id: String!, user_id: String!): MutationResponse
+  reorderAdmissionSteps(ids: [ID!]!): [AdmissionStep]!
+  reorderProgramOutcomes(input: ReorderProgramOutcomesInput!): Boolean
+  #  Singletons
+  saveAdmissionsOverview(input: SaveAdmissionsOverviewInput!): AdmissionsOverview!
+  saveDeptAbout(deptId: ID!, input: SaveDeptAboutInput!): DeptAbout
+  saveDeptBranding(deptId: ID!, input: SaveDeptBrandingInput!): DeptBranding
+  saveDeptIntroduction(deptId: ID!, input: SaveDeptIntroductionInput!): DeptIntroduction
+  saveDeptSwot(deptId: ID!, input: SaveDeptSwotInput!): DeptSwot
+  saveForumSection(input: SaveForumSectionInput!): ForumSection
+  saveHodProfile(deptId: ID!, input: SaveHodProfileInput!): HodProfile
+  saveInstituteSettings(input: SaveInstituteSettingsInput!): InstituteSettings
+  saveProspectus(input: SaveProspectusInput!): Prospectus!
+  savePublicationProfile(input: SavePublicationProfileInput!): PublicationProfile
+  saveWhyEnquire(input: SaveWhyEnquireInput!): WhyEnquire!
+  #  Public (unauthenticated)
+  submitAdmissionsEnquiry(input: EnquirySubmitInput!): Boolean! @aws_api_key
+  submitForm(input: SubmitFormInput!): FormSubmission
+  suspendTenant(tenant_id: ID!): Tenant
+  togglePinEvent(eventId: ID!): Event
+  updateAcademicCalendar(input: UpdateAcademicCalendarInput!): AcademicCalendar
+  updateAccreditation(input: UpdateAccreditationInput!): Accreditation
+  updateAccreditationRecord(input: UpdateAccreditationRecordInput!): AccreditationRecord!
+  updateAchievement(input: UpdateAchievementInput!): Achievement
+  updateAdmissionStep(input: UpdateAdmissionStepInput!): AdmissionStep!
+  updateAdmissionsContact(contactId: ID!, input: UpdateAdmissionsContactInput!): AdmissionsContact!
+  updateAdmissionsProgram(input: UpdateAdmissionsProgramInput!): AdmissionsProgram!
+  updateAlumni(input: UpdateAlumniInput!): Alumni
+  updateAlumniCommitteeMember(input: UpdateAlumniCommitteeMemberInput!): AlumniCommitteeMember
+  updateAlumniContact(input: UpdateAlumniContactInput!): AlumniContact
+  updateAlumniCoordinator(input: UpdateAlumniCoordinatorInput!): AlumniCoordinator
+  updateAlumniEvent(input: UpdateAlumniEventInput!): AlumniEvent
+  updateAlumniTimelineEntry(input: UpdateAlumniTimelineEntryInput!): AlumniTimelineEntry
+  updateCommitteeMember(input: UpdateCommitteeMemberInput!): CommitteeMember
+  updateDepartment(input: UpdateDepartmentInput!): Department
+  updateDepartmentActivity(input: UpdateDepartmentActivityInput!): DepartmentActivityLog
+  updateDeptActivity(input: UpdateDeptActivityInput!): DeptActivity
+  updateDeptCourse(input: UpdateDeptCourseInput!): DeptCourse
+  updateDeptSlot(input: UpdateDeptSlotInput!): DeptSlot
+  updateDeptStaff(input: UpdateDeptStaffInput!): DeptStaff
+  updateDeptTimetable(input: UpdateDeptTimetableInput!): DeptTimetable
+  updateDistinguishedAlumnus(input: UpdateDistinguishedAlumnusInput!): DistinguishedAlumnus
+  updateEligibilityEntry(input: UpdateEligibilityEntryInput!): EligibilityEntry!
+  updateEnquiryCategory(input: UpdateEnquiryCategoryInput!): EnquiryCategory!
+  #  Enquiries & Contacts
+  updateEnquiryStatus(enquiryId: ID!, status: EnquiryStatus!): AdmissionsEnquiry!
+  updateEvent(input: UpdateEventInput!): Event
+  updateFaculty(input: UpdateFacultyInput!): Faculty
+  updateFacultyResearchSummary(input: UpdateFacultyResearchSummaryInput!): FacultyResearchSummary
+  updateFeeDocument(input: UpdateFeeDocumentInput!): FeeDocument!
+  updateForumEvent(input: UpdateForumEventInput!): ForumEvent
+  updateGalleryPhoto(input: UpdateGalleryPhotoInput!): GalleryPhoto
+  updateImportantDate(input: UpdateImportantDateInput!): ImportantDate!
+  updateInfoBlock(input: UpdateInfoBlockInput!): InfoBlock!
+  updateInnovativeTeaching(input: UpdateInnovativeTeachingInput!): InnovativeTeaching
+  updateLearningMaterial(input: UpdateLearningMaterialInput!): LearningMaterial
+  updateNewsletter(input: UpdateNewsletterInput!): Newsletter
+  updateNotificationPreference(input: UpdatePreferenceInput!): NotificationPreference
+  updatePGCourse(input: UpdatePGCourseInput!): PGCourse!
+  updatePatent(input: UpdatePatentInput!): Patent
+  updatePhdGuide(input: UpdatePhdGuideInput!): PhdGuide
+  updatePhdScholar(input: UpdatePhdScholarInput!): PhdScholar
+  updatePlacementOverview(input: UpdatePlacementOverviewInput!): PlacementOverview
+  updateProgramOutcome(input: UpdateProgramOutcomeInput!): ProgramOutcome
+  updateRankHolder(input: UpdateRankHolderInput!): RankHolder
+  updateResearchGrant(input: UpdateResearchGrantInput!): ResearchGrant
+  updateResultAnalysis(input: UpdateResultAnalysisInput!): ResultAnalysis
+  updateRole(input: UpdateRoleInput!, role_id: String!): Role
+  #  Rules & Regulations (Singleton - no create/delete)
+  updateRulesRegulations(input: UpdateRulesRegulationsInput!): RulesRegulations
+  updateSchemeSyllabus(input: UpdateSchemeSyllabusInput!): SchemeSyllabusEntry
+  updateScholarship(input: UpdateScholarshipInput!): Scholarship!
+  updateSetting(input: UpdateSettingInput!, key: String!): Setting!
+  updateStudentPlacement(input: UpdateStudentPlacementInput!): StudentPlacement
+  updateTenant(input: UpdateTenantInput!, tenant_id: ID!): Tenant
+  updateUGCourse(input: UpdateUGCourseInput!): UGCourse!
+  updateUser(input: UpdateUserInput!, user_id: String!): MutationResponse
+  #  Dean Message (singleton upsert)
+  upsertAlumniDeanMessage(input: UpsertAlumniDeanMessageInput!): AlumniDeanMessage
+  #  Registration Settings (singleton upsert)
+  upsertAlumniRegistrationSettings(input: UpsertAlumniRegistrationSettingsInput!): AlumniRegistrationSettings
+  #  Vision/Mission (singleton upsert)
+  upsertAlumniVisionMission(input: UpsertAlumniVisionMissionInput!): AlumniVisionMission
+}
+
+type MutationResponse {
+  message: String
+  success: Boolean!
+}
+
+type Newsletter @aws_api_key @aws_cognito_user_pools {
+  createdAt: AWSDateTime
+  deptId: ID!
+  fileUrl: String
+  newsletterId: ID!
+  year: String!
+}
+
+type NewsletterList @aws_api_key @aws_cognito_user_pools {
+  items: [Newsletter]
+  nextToken: String
+}
+
+type Notification {
+  channel: String
+  notification_id: ID!
+  recipient_email: String
+  sent_at: AWSDateTime
+  status: String
+  tenant_id: ID!
+}
+
+type NotificationConnection {
+  items: [Notification!]!
+  nextCursor: String
+  pageInfo: PageInfo
+}
+
+type NotificationPreference {
+  channels: ChannelPreference
+  quiet_hours: QuietHours
+  tenant_id: ID!
+  user_id: ID!
+}
+
+type NotificationTemplate {
+  body_html: String
+  channel: NotificationChannel!
+  created_at: AWSDateTime
+  name: String!
+  subject: String
+  template_id: ID!
+  tenant_id: ID!
+  variables: [String]
+}
+
+type NotificationTemplateConnection {
+  items: [NotificationTemplate!]!
+  nextCursor: String
+  pageInfo: PageInfo
+}
+
+type PGCourse @aws_api_key @aws_cognito_user_pools {
+  code: String
+  courseId: ID!
+  createdAt: AWSDateTime
+  description: String
+  duration: String
+  name: String!
+  order: Int
+  seats: Int
+  updatedAt: AWSDateTime
+}
+
+type PageInfo {
+  endCursor: String
+  hasNextPage: Boolean
+  limit: Int
+  page: Int
+  total: Int
+}
+
+type Patent @aws_api_key @aws_cognito_user_pools {
+  createdAt: AWSDateTime
+  deptId: ID!
+  patentId: ID!
+  text: String!
+}
+
+type PatentList @aws_api_key @aws_cognito_user_pools {
+  items: [Patent]
+  nextToken: String
+}
+
+type PhdGuide @aws_api_key @aws_cognito_user_pools {
+  deptId: ID!
+  facultyName: String!
+  ongoingScholars: Int
+  phdGuideId: ID!
+  recognizedYear: Int
+  scholarsGuided: Int
+  university: String
+}
+
+type PhdGuideList @aws_api_key @aws_cognito_user_pools {
+  items: [PhdGuide]
+  nextToken: String
+}
+
+type PhdScholar @aws_api_key @aws_cognito_user_pools {
+  courseWorkCompleted: Boolean
+  department: String
+  deptId: ID!
+  finalThesisSubmitted: Boolean
+  guideFacultyId: ID!
+  institution: String
+  phdScholarId: ID!
+  prePhdViva: Boolean
+  scholarName: String!
+  status: String
+  thesisTitle: String
+  yearOfDegreeAwarded: Int
+  yearOfRegistration: Int
+}
+
+type PhdScholarList @aws_api_key @aws_cognito_user_pools {
+  items: [PhdScholar]
+  nextToken: String
+}
+
+#  module: dept-activities-management
+type PlacementOverview @aws_api_key @aws_cognito_user_pools {
+  academicYear: String
+  companiesVisited: Int
+  createdAt: AWSDateTime
+  deptId: ID!
+  highestPackage: String
+  placementOverviewId: ID!
+  studentsInCampus: Int
+  studentsOffCampus: Int
+}
+
+type PlacementOverviewList @aws_api_key @aws_cognito_user_pools {
+  items: [PlacementOverview]
+  nextToken: String
+}
+
+type ProgramOutcome @aws_api_key @aws_cognito_user_pools {
+  createdAt: AWSDateTime
+  deptId: ID!
+  order: Int
+  programOutcomeId: ID!
+  statement: String
+  type: String
+  updatedAt: AWSDateTime
+}
+
+type ProgramOutcomeList @aws_api_key @aws_cognito_user_pools {
+  items: [ProgramOutcome]
+  nextToken: String
+}
+
+type Prospectus @aws_api_key @aws_cognito_user_pools {
+  description: String
+  fileName: String
+  fileUrl: String!
+  title: String
+  updatedAt: AWSDateTime
+  uploadedAt: AWSDateTime
+}
+
+#  module: dept-research-management
+type PublicationProfile @aws_api_key @aws_cognito_user_pools {
+  deptId: ID!
+  facultyId: ID!
+  googleScholarLink: String
+  irinsLink: String
+  publicationProfileId: ID!
+  updatedAt: AWSDateTime
+}
+
+type PublicationProfileList @aws_api_key @aws_cognito_user_pools {
+  items: [PublicationProfile]
+  nextToken: String
+}
+
+type Query {
+  _empty: String
+  getAccreditation(accreditationId: ID!): Accreditation @aws_api_key @aws_cognito_user_pools
+  getAccreditationRecord(accreditationId: ID!): AccreditationRecord @aws_api_key @aws_cognito_user_pools
+  getAdmissionsOverview(tenantId: ID): AdmissionsOverview @aws_api_key @aws_cognito_user_pools
+  #  Alumni
+  getAlumni(alumniId: ID!): Alumni @aws_api_key @aws_cognito_user_pools
+  #  Dean Message
+  getAlumniDeanMessage: AlumniDeanMessage @aws_api_key @aws_cognito_user_pools
+  #  AlumniEvent
+  getAlumniEvent(eventId: ID!): AlumniEvent @aws_api_key @aws_cognito_user_pools
+  #  Registration Settings
+  getAlumniRegistrationSettings: AlumniRegistrationSettings @aws_api_key @aws_cognito_user_pools
+  #  Vision/Mission
+  getAlumniVisionMission: AlumniVisionMission @aws_api_key @aws_cognito_user_pools
+  getAuditEntry(entry_id: ID!): AuditEntry
+  #  Public endpoints now require tenantId for tenant isolation
+  getDepartment(departmentId: ID!, tenantId: ID!): Department @aws_api_key @aws_cognito_user_pools
+  getDeptAbout(deptId: ID!, tenantId: ID): DeptAbout @aws_api_key @aws_cognito_user_pools
+  getDeptBranding(deptId: ID!): DeptBranding
+  getDeptCourse(deptCourseId: ID!): DeptCourse @aws_api_key @aws_cognito_user_pools
+  getDeptIntroduction(deptId: ID!, tenantId: ID): DeptIntroduction @aws_api_key @aws_cognito_user_pools
+  getDeptStaff(deptStaffId: ID!): DeptStaff @aws_api_key @aws_cognito_user_pools
+  getDeptSwot(deptId: ID!, tenantId: ID): DeptSwot @aws_api_key @aws_cognito_user_pools
+  getEvent(eventId: ID!): Event @aws_api_key @aws_cognito_user_pools
+  getFaculty(facultyId: ID!, tenantId: ID): Faculty @aws_api_key @aws_cognito_user_pools
+  getForm(form_id: ID!): FormDefinition
+  getForumSection(deptId: ID!, tenantId: ID): ForumSection @aws_api_key @aws_cognito_user_pools
+  getHodProfile(deptId: ID!, tenantId: ID): HodProfile @aws_api_key @aws_cognito_user_pools
+  getInstituteSettings: InstituteSettings
+  getMe: User
+  getNotificationTemplate(template_id: ID!): NotificationTemplate
+  getProspectus(tenantId: ID): Prospectus @aws_api_key @aws_cognito_user_pools
+  getRulesRegulations: RulesRegulations @aws_api_key @aws_cognito_user_pools
+  getSetting(key: String!): Setting
+  getTenant(tenant_id: ID!): Tenant
+  getUser(user_id: ID!): User
+  getWhyEnquire(tenantId: ID): WhyEnquire @aws_api_key @aws_cognito_user_pools
+  getWorkflow(workflow_id: ID!): WorkflowDefinition
+  listAcademicCalendar(authority: AcademicCalendarAuthority, limit: Int, nextToken: String, program: AcademicCalendarProgram, tenantId: ID, type: AcademicCalendarType, year: String): AcademicCalendarConnection @aws_api_key @aws_cognito_user_pools
+  listAccreditationRecords(department: String, limit: Int, nextToken: String, section: String, sub_section: String, sub_sub_section: String, tenantId: ID, type: String!): AccreditationRecordList @aws_api_key @aws_cognito_user_pools
+  listAccreditations(deptId: ID!, limit: Int, nextToken: String, status: String): AccreditationList @aws_api_key @aws_cognito_user_pools
+  listAchievements(deptId: ID!, tenantId: ID, type: String): AchievementList @aws_api_key @aws_cognito_user_pools
+  listAdmissionSteps(tenantId: ID): [AdmissionStep] @aws_api_key @aws_cognito_user_pools
+  listAdmissionsContacts(tenantId: ID): [AdmissionsContact] @aws_api_key @aws_cognito_user_pools
+  listAdmissionsEnquiries(status: String, tenantId: ID): [AdmissionsEnquiry] @aws_cognito_user_pools
+  listAdmissionsPrograms(level: String, tenantId: ID): [AdmissionsProgram] @aws_api_key @aws_cognito_user_pools
+  listAlumni(batch: String, department: String, limit: Int, nextToken: String, search: String): AlumniList @aws_api_key @aws_cognito_user_pools
+  #  Committee
+  listAlumniCommitteeMembers(limit: Int, nextToken: String, roleType: String): AlumniCommitteeMemberList @aws_api_key @aws_cognito_user_pools
+  #  Contacts
+  listAlumniContacts(department: String, limit: Int, nextToken: String): AlumniContactList @aws_api_key @aws_cognito_user_pools
+  #  Coordinators
+  listAlumniCoordinators(department: String, limit: Int, nextToken: String, roleType: String): AlumniCoordinatorList @aws_api_key @aws_cognito_user_pools
+  listAlumniEvents(department: String, limit: Int, nextToken: String, status: String): AlumniEventList @aws_api_key @aws_cognito_user_pools
+  #  Timeline
+  listAlumniTimelineEntries(limit: Int, nextToken: String): AlumniTimelineEntryList @aws_api_key @aws_cognito_user_pools
+  listAuditEntries(filter: AuditFilterInput, pagination: PaginationInput): AuditEntryConnection
+  listAuditStatements(tenantId: ID): [AuditStatement] @aws_api_key @aws_cognito_user_pools
+  listCommitteeMembers(committee: String, deptId: ID!, tenantId: ID): CommitteeMemberList @aws_api_key @aws_cognito_user_pools
+  listDepartmentActivities(deptId: ID!, limit: Int, nextToken: String, tenantId: ID): DepartmentActivityLogList @aws_api_key @aws_cognito_user_pools
+  listDepartments(limit: Int, nextToken: String, tenantId: ID!): DepartmentList @aws_api_key @aws_cognito_user_pools
+  listDeptActivities(deptId: ID!, limit: Int, nextToken: String, tenantId: ID, type: String): DeptActivityList @aws_api_key @aws_cognito_user_pools
+  listDeptBatches(deptId: ID!, program: String, programType: String, tenantId: ID): DeptBatchList @aws_api_key @aws_cognito_user_pools
+  listDeptCourses(batch: String, deptId: ID!, limit: Int, nextToken: String, program: String, programType: String, semester: Int, tenantId: ID, type: String): DeptCourseList @aws_api_key @aws_cognito_user_pools
+  listDeptSections(batchName: String, deptId: ID!, programId: ID, semester: Int, tenantId: ID): DeptSectionList @aws_api_key @aws_cognito_user_pools
+  listDeptSlots(batch: String, deptId: ID!, program: String, programType: String, sectionId: ID!, tenantId: ID): DeptSlotList @aws_api_key @aws_cognito_user_pools
+  listDeptStaff(deptId: ID!, limit: Int, nextToken: String, staffType: String, tenantId: String): DeptStaffList @aws_api_key @aws_cognito_user_pools
+  listDeptTimetables(academicYear: String, deptId: ID!, semester: Int, tenantId: ID): DeptTimetableList @aws_api_key @aws_cognito_user_pools
+  listDesignationOptions: DesignationOptions @aws_api_key @aws_cognito_user_pools
+  listDistinguishedAlumni(deptId: ID!, tenantId: ID): DistinguishedAlumniList @aws_api_key @aws_cognito_user_pools
+  listEligibilityEntries(tenantId: ID): [EligibilityEntry] @aws_api_key @aws_cognito_user_pools
+  listEnquiryCategories(tenantId: ID): [EnquiryCategory] @aws_api_key @aws_cognito_user_pools
+  listEvents(approvalStatus: String, department: String, deptId: ID, level: String, limit: Int, nextToken: String, pinned: Boolean, status: String, tenantId: ID): EventList @aws_api_key @aws_cognito_user_pools
+  listFaculty(deptId: ID, designation: String, limit: Int, nextToken: String, search: String, status: String, tenantId: ID): FacultyList @aws_api_key @aws_cognito_user_pools
+  listFacultyResearchSummaries(deptId: ID!, limit: Int, nextToken: String, tenantId: ID): FacultyResearchSummaryList @aws_api_key @aws_cognito_user_pools
+  listFeeDocuments(tenantId: ID): [FeeDocument] @aws_api_key @aws_cognito_user_pools
+  listFiles(entity_id: String, module: String, pagination: PaginationInput): FileConnection
+  listFormSubmissions(form_id: ID, pagination: PaginationInput): FormSubmissionConnection
+  listForms(pagination: PaginationInput): FormDefinitionConnection
+  listForumEvents(deptId: ID!, limit: Int, nextToken: String, tenantId: ID): ForumEventList @aws_api_key @aws_cognito_user_pools
+  listGalleryPhotos(category: String, deptId: ID!, limit: Int, nextToken: String, tenantId: ID): GalleryPhotoList @aws_api_key @aws_cognito_user_pools
+  listImportantDates(tenantId: ID): [ImportantDate] @aws_api_key @aws_cognito_user_pools
+  listInfoBlocks(tenantId: ID): [InfoBlock] @aws_api_key @aws_cognito_user_pools
+  listInnovativeTeaching(deptId: ID!, tenantId: ID): InnovativeTeachingList @aws_api_key @aws_cognito_user_pools
+  listLearningMaterials(courseCode: String, deptId: ID!, limit: Int, nextToken: String, tenantId: ID, type: String): LearningMaterialList @aws_api_key @aws_cognito_user_pools
+  listNewsletters(deptId: ID!, tenantId: ID): NewsletterList @aws_api_key @aws_cognito_user_pools
+  listNotificationTemplates(pagination: PaginationInput): NotificationTemplateConnection
+  listNotifications(pagination: PaginationInput): NotificationConnection
+  listPGCourses(tenantId: ID): [PGCourse] @aws_api_key @aws_cognito_user_pools
+  listPatents(deptId: ID!, tenantId: ID): PatentList @aws_api_key @aws_cognito_user_pools
+  listPhdGuides(deptId: ID!, tenantId: ID): PhdGuideList @aws_api_key @aws_cognito_user_pools
+  listPhdScholars(deptId: ID!, guideFacultyId: ID, status: String, tenantId: ID): PhdScholarList @aws_api_key @aws_cognito_user_pools
+  listPlacementOverviews(academicYear: String, deptId: ID!, tenantId: ID): PlacementOverviewList @aws_api_key @aws_cognito_user_pools
+  listProgramOutcomes(deptId: ID!, limit: Int, nextToken: String, tenantId: ID, type: String): ProgramOutcomeList @aws_api_key @aws_cognito_user_pools
+  listPublicationProfiles(deptId: ID!, tenantId: ID): PublicationProfileList @aws_api_key @aws_cognito_user_pools
+  listRankHolders(limit: Int, nextToken: String, program: AcademicCalendarProgram, tenantId: ID, year: String): RankHolderConnection @aws_api_key @aws_cognito_user_pools
+  listResearchGrants(deptId: ID!, tenantId: ID): ResearchGrantList @aws_api_key @aws_cognito_user_pools
+  listResultAnalyses(batch: String, deptId: ID!, semester: Int, tenantId: ID): ResultAnalysisList @aws_api_key @aws_cognito_user_pools
+  listRoles(pagination: PaginationInput): RoleConnection
+  listSchemeSyllabus(limit: Int, nextToken: String, tenantId: ID): SchemeSyllabusConnection @aws_api_key @aws_cognito_user_pools
+  listScholarships(tenantId: ID): [Scholarship] @aws_api_key @aws_cognito_user_pools
+  listSettings(category: String): [Setting!]!
+  listStudentPlacements(batch: String, deptId: ID!, limit: Int, nextToken: String, tenantId: ID): StudentPlacementList @aws_api_key @aws_cognito_user_pools
+  listTenants(pagination: PaginationInput): TenantConnection
+  listUGCourses(tenantId: ID): [UGCourse] @aws_api_key @aws_cognito_user_pools
+  listUsers(pagination: PaginationInput): UserConnection
+  listWorkflowInstances(pagination: PaginationInput, workflow_id: ID): WorkflowInstanceConnection
+  listWorkflows(pagination: PaginationInput): WorkflowDefinitionConnection
+}
+
+type QuietHours {
+  end: String
+  start: String
+}
+
+type RankHolder @aws_api_key @aws_cognito_user_pools {
+  branch: String!
+  createdAt: AWSDateTime
+  program: AcademicCalendarProgram!
+  rank: String!
+  rankId: ID!
+  rankOrder: Int
+  studentName: String!
+  updatedAt: AWSDateTime
+  usn: String!
+  year: String!
+}
+
+type RankHolderConnection @aws_api_key @aws_cognito_user_pools {
+  items: [RankHolder]
+  nextToken: String
+}
+
+type ResearchGrant @aws_api_key @aws_cognito_user_pools {
+  createdAt: AWSDateTime
+  deptId: ID!
+  researchGrantId: ID!
+  text: String!
+}
+
+type ResearchGrantList @aws_api_key @aws_cognito_user_pools {
+  items: [ResearchGrant]
+  nextToken: String
+}
+
+type ResultAnalysis @aws_api_key @aws_cognito_user_pools {
+  batch: String
+  createdAt: AWSDateTime
+  deptId: ID!
+  graphImageUrl: String
+  pdfUrl: String
+  resultAnalysisId: ID!
+  semester: Int
+  title: String!
+}
+
+type ResultAnalysisList @aws_api_key @aws_cognito_user_pools {
+  items: [ResultAnalysis]
+  nextToken: String
+}
+
+type Role {
+  created_at: AWSDateTime
+  description: String
+  is_system: Boolean
+  name: String!
+  permissions: [String!]
+  role_id: ID!
+  tenant_id: ID!
+  updated_at: AWSDateTime
+}
+
+type RoleConnection {
+  items: [Role!]!
+  nextCursor: String
+  pageInfo: PageInfo
+}
+
+type RulesRegulations @aws_api_key @aws_cognito_user_pools {
+  attendanceFile: String
+  attendanceText: String
+  disciplineFile: String
+  disciplineText: String
+  documentId: ID!
+  serviceRulesFile: String
+  serviceRulesText: String
+  updatedAt: AWSDateTime
+}
+
+type SchemeSyllabusConnection @aws_api_key @aws_cognito_user_pools {
+  items: [SchemeSyllabusEntry]
+  nextToken: String
+}
+
+#  Types
+type SchemeSyllabusEntry @aws_api_key @aws_cognito_user_pools {
+  category: String!
+  createdAt: AWSDateTime
+  fileUrl: String
+  order: Int
+  subtitle: String
+  syllabusId: ID!
+  title: String!
+  updatedAt: AWSDateTime
+  year: String!
+}
+
+type Scholarship @aws_api_key @aws_cognito_user_pools {
+  amount: String
+  createdAt: AWSDateTime
+  description: String
+  eligibility: String
+  name: String!
+  order: Int
+  scholarshipId: ID!
+  type: ScholarshipType!
+  updatedAt: AWSDateTime
+}
+
+#  module: settings-management
+type Setting {
+  category: String
+  key: String!
+  sensitivity: String
+  updated_at: AWSDateTime
+  updated_by: String
+  value: String!
+}
+
+type StudentPlacement @aws_api_key @aws_cognito_user_pools {
+  batch: String
+  company: String
+  createdAt: AWSDateTime
+  deptId: ID!
+  imageUrl: String
+  package: Float
+  role: String
+  studentName: String!
+  studentPlacementId: ID!
+  usn: String
+}
+
+type StudentPlacementList @aws_api_key @aws_cognito_user_pools {
+  items: [StudentPlacement]
+  nextToken: String
+}
+
+type Tenant {
+  config: TenantConfig
+  created_at: AWSDateTime
+  created_by: String
+  name: String!
+  owner_user_id: String
+  plan: TenantPlan!
+  slug: String!
+  status: TenantStatus!
+  tenant_id: ID!
+  updated_at: AWSDateTime
+}
+
+type TenantBranding {
+  logo_url: String
+  primary_color: String
+}
+
+type TenantConfig {
+  branding: TenantBranding
+  features_enabled: [String]
+  max_users: Int
+}
+
+type TenantConnection {
+  items: [Tenant!]!
+  nextCursor: String
+  pageInfo: PageInfo
+}
+
+type UGCourse @aws_api_key @aws_cognito_user_pools {
+  code: String
+  courseId: ID!
+  createdAt: AWSDateTime
+  description: String
+  duration: String
+  name: String!
+  order: Int
+  seats: Int
+  updatedAt: AWSDateTime
+}
+
+type UploadUrlResult {
+  file_id: ID!
+  key: String!
+  upload_url: String!
+}
+
+type User {
+  created_at: AWSDateTime
+  department: String
+  email: String!
+  last_login_at: AWSDateTime
+  name: String
+  profile: AWSJSON
+  role: String
+  roles: [String!]
+  status: UserStatus!
+  tenant_id: ID!
+  updated_at: AWSDateTime
+  user_id: ID!
+}
+
+type UserConnection {
+  items: [User!]!
+  nextCursor: String
+  pageInfo: PageInfo
+}
+
+type WhyEnquire @aws_api_key @aws_cognito_user_pools {
+  points: [String]
+  title: String
+  updatedAt: AWSDateTime
+}
+
+#  module: workflow-management
+type WorkflowDefinition {
+  created_at: AWSDateTime
+  name: String!
+  status: String
+  steps: [AWSJSON]
+  tenant_id: ID!
+  trigger: AWSJSON
+  workflow_id: ID!
+}
+
+type WorkflowDefinitionConnection {
+  items: [WorkflowDefinition!]!
+  nextCursor: String
+  pageInfo: PageInfo
+}
+
+type WorkflowInstance {
+  context: AWSJSON
+  created_at: AWSDateTime
+  current_step_id: String
+  instance_id: ID!
+  state: String
+  tenant_id: ID!
+  workflow_id: ID!
+}
+
+type WorkflowInstanceConnection {
+  items: [WorkflowInstance!]!
+  nextCursor: String
+  pageInfo: PageInfo
+}
+
+enum AcademicCalendarAuthority {
+  INSTITUTE
+  VTU
+}
+
+enum AcademicCalendarProgram {
+  PG
+  UG
+}
+
+#  module: academics
+# Enums
+enum AcademicCalendarType {
+  CURRENT
+  HISTORIC
+}
+
+#  module: admissions-management
+enum EnquiryStatus {
+  CLOSED
+  CONTACTED
+  NEW
+}
+
+enum InfoBlockType {
+  EMAIL
+  OFFICE_HOURS
+  PHONE
+}
+
+#  module: notification-management
+enum NotificationChannel {
+  email
+  in_app
+  push
+  sms
+}
+
+enum ScholarshipType {
+  GOVERNMENT_OF_INDIA
+  INSTITUTIONAL
+  OTHERS
+  STATE
+}
+
+#  module: tenant-management
+enum TenantPlan {
+  enterprise
+  free
+  pro
+  starter
+}
+
+enum TenantStatus {
+  active
+  archived
+  suspended
+}
+
+#  module: user-management
+enum UserStatus {
+  active
+  deactivated
+  invited
+  suspended
+}
+
+input AuditFilterInput {
+  action: String
+  actor_id: String
+  from: AWSDateTime
+  resource_type: String
+  to: AWSDateTime
+}
+
+input ChannelPreferenceInput {
+  email: Boolean
+  in_app: Boolean
+  push: Boolean
+}
+
+#  Inputs - Academic Calendar
+input CreateAcademicCalendarInput {
+  authority: AcademicCalendarAuthority!
+  date: AWSDateTime
+  description: String
+  fileUrl: String
+  program: AcademicCalendarProgram!
+  semester: String
+  title: String!
+  type: AcademicCalendarType!
+  year: String!
+}
+
+input CreateAccreditationInput {
+  accreditedBy: String!
+  certificateUrl: String
+  deptId: ID!
+  grade: String
+  name: String!
+  status: String
+  validFrom: String
+  validUntil: String
+}
+
+input CreateAccreditationRecordInput {
+  cycle: String
+  department: String
+  description: String
+  file_url: String!
+  order: Int
+  program: String
+  section: String
+  sub_section: String
+  sub_sub_section: String
+  title: String!
+  type: String!
+  year: String
+}
+
+input CreateAchievementInput {
+  deptId: ID!
+  text: String!
+  type: String
+}
+
+input CreateAdmissionStepInput {
+  description: String
+  iconName: String
+  order: Int
+  title: String!
+}
+
+input CreateAdmissionsProgramInput {
+  description: String
+  duration: String
+  eligibility: String
+  level: String!
+  name: String!
+  order: Int
+  seats: Int
+}
+
+input CreateAlumniCommitteeMemberInput {
+  department: String
+  designation: String
+  name: String!
+  order: Int
+  organization: String
+  profileImage: String
+  roleType: String
+}
+
+input CreateAlumniContactInput {
+  department: String
+  designation: String
+  email: String
+  name: String!
+  roleType: String
+}
+
+input CreateAlumniCoordinatorInput {
+  department: String
+  email: String
+  isActive: Boolean
+  name: String!
+  roleType: String
+}
+
+input CreateAlumniEventInput {
+  date: String
+  department: String
+  description: String
+  image: String
+  location: String
+  status: String
+  time: String
+  title: String!
+}
+
+input CreateAlumniInput {
+  batch: String!
+  company: String
+  department: String
+  designation: String
+  email: String
+  image: String
+  linkedin: String
+  location: String
+  name: String!
+}
+
+input CreateAlumniTimelineEntryInput {
+  description: String
+  isActive: Boolean
+  order: Int
+  title: String!
+  year: String!
+}
+
+input CreateAuditStatementInput {
+  fileBase64: String!
+  fileName: String!
+  title: String!
+  year: String!
+}
+
+input CreateCommitteeMemberInput {
+  committee: String!
+  deptId: ID!
+  designation: String
+  name: String!
+  order: Int
+}
+
+input CreateDepartmentActivityInput {
+  deptId: ID!
+  text: String!
+}
+
+input CreateDepartmentInput {
+  description: String
+  established: Int
+  hod: String
+  imageUrl: String
+  name: String!
+  programTypes: [String]
+  shortName: String!
+  status: String
+}
+
+input CreateDeptActivityInput {
+  date: String
+  deptId: ID!
+  description: String
+  name: String!
+  organizer: String
+  participants: Int
+  type: String
+  venue: String
+}
+
+input CreateDeptBatchInput {
+  deptId: ID!
+  endYear: Int
+  name: String!
+  program: String
+  programType: String
+  startYear: Int
+}
+
+input CreateDeptCourseInput {
+  batch: String
+  code: String!
+  credits: Int
+  deptId: ID!
+  name: String!
+  program: String
+  programType: String
+  scheme: String
+  semester: Int
+  type: String
+}
+
+input CreateDeptSectionInput {
+  batchName: String!
+  deptId: ID!
+  name: String!
+  programId: ID
+  semester: Int!
+}
+
+input CreateDeptSlotInput {
+  batch: String
+  courseCode: String!
+  courseName: String!
+  day: String!
+  deptId: ID!
+  facultyId: ID
+  period: Int!
+  program: String
+  programType: String
+  sectionId: ID!
+  type: String!
+}
+
+input CreateDeptStaffInput {
+  deptId: ID!
+  designation: String!
+  imageUrl: String
+  insertMode: Boolean
+  name: String!
+  order: Int
+  staffType: String!
+}
+
+input CreateDeptTimetableInput {
+  academicYear: String
+  deptId: ID!
+  fileUrl: String
+  section: String
+  semester: Int
+}
+
+input CreateDistinguishedAlumnusInput {
+  achievement: String
+  batch: String
+  currentRole: String
+  deptId: ID!
+  imageUrl: String
+  linkedInUrl: String
+  name: String!
+  organization: String
+}
+
+input CreateEligibilityEntryInput {
+  description: String
+  order: Int
+  title: String!
+}
+
+input CreateEnquiryCategoryInput {
+  description: String
+  title: String!
+}
+
+input CreateEventInput {
+  date: String
+  department: String
+  deptId: ID
+  description: String
+  endDate: String
+  endTime: String
+  images: [String]
+  isMultiDay: Boolean
+  level: String!
+  pinned: Boolean
+  startDate: String
+  startTime: String
+  time: String
+  title: String!
+  venue: String
+}
+
+input CreateFacultyInput {
+  cvUrl: String
+  department: String
+  deptId: ID!
+  designation: String!
+  insertMode: Boolean
+  name: String!
+  order: Int
+  profileImage: String
+  status: String
+}
+
+input CreateFacultyResearchSummaryInput {
+  courseWorkCompleted: Boolean
+  deptId: ID!
+  facultyId: ID!
+  finalThesisSubmitted: Boolean
+  guideDesignation: String
+  guideInstitution: String
+  guideName: String
+  guideType: String
+  prePhDVivaVoce: Boolean
+  remarks: String
+  researchArea: String
+  researchStatus: String
+  thesisDocumentUrl: String
+  thesisTitle: String
+  university: String
+  yearOfRegistration: Int
+}
+
+input CreateFeeDocumentInput {
+  fileBase64: String!
+  fileName: String!
+  title: String!
+}
+
+input CreateFormInput {
+  description: String
+  fields: [AWSJSON]
+  settings: AWSJSON
+  title: String!
+}
+
+input CreateForumEventInput {
+  attachmentUrl: String
+  deptId: ID!
+  description: String
+  title: String!
+}
+
+input CreateGalleryPhotoInput {
+  capturedAt: String
+  category: String
+  deptId: ID!
+  imageUrl: String!
+  title: String
+}
+
+input CreateImportantDateInput {
+  category: String
+  date: String!
+  description: String
+  event: String!
+}
+
+input CreateInfoBlockInput {
+  description: String!
+  type: InfoBlockType!
+}
+
+input CreateInnovativeTeachingInput {
+  deptId: ID!
+  description: String
+  faculties: [FacultyRefInput]
+  imageUrls: [String]
+  pdfUrl: String
+}
+
+input CreateLearningMaterialInput {
+  courseCode: String
+  courseName: String
+  deptId: ID!
+  fileUrl: String
+  title: String!
+  type: String
+  uploadedBy: String
+}
+
+input CreateNewsletterInput {
+  deptId: ID!
+  fileUrl: String
+  year: String!
+}
+
+input CreatePGCourseInput {
+  code: String
+  description: String
+  duration: String
+  name: String!
+  order: Int
+  seats: Int
+}
+
+input CreatePatentInput {
+  deptId: ID!
+  text: String!
+}
+
+input CreatePhdGuideInput {
+  deptId: ID!
+  facultyName: String!
+  ongoingScholars: Int
+  recognizedYear: Int
+  scholarsGuided: Int
+  university: String
+}
+
+input CreatePhdScholarInput {
+  courseWorkCompleted: Boolean
+  department: String
+  deptId: ID!
+  finalThesisSubmitted: Boolean
+  guideFacultyId: ID!
+  institution: String
+  prePhdViva: Boolean
+  scholarName: String!
+  status: String
+  thesisTitle: String
+  yearOfRegistration: Int
+}
+
+input CreatePlacementOverviewInput {
+  academicYear: String
+  companiesVisited: Int
+  deptId: ID!
+  highestPackage: String
+  studentsInCampus: Int
+  studentsOffCampus: Int
+}
+
+input CreateProgramOutcomeInput {
+  deptId: ID!
+  order: Int!
+  statement: String!
+  type: String!
+}
+
+#  Inputs - Rank Holders
+input CreateRankHolderInput {
+  branch: String!
+  program: AcademicCalendarProgram!
+  rank: String!
+  rankOrder: Int
+  studentName: String!
+  usn: String!
+  year: String!
+}
+
+input CreateResearchGrantInput {
+  deptId: ID!
+  text: String!
+}
+
+input CreateResultAnalysisInput {
+  batch: String
+  deptId: ID!
+  graphImageUrl: String
+  pdfUrl: String
+  semester: Int
+  title: String!
+}
+
+input CreateRoleInput {
+  description: String
+  name: String!
+  permissions: [String!]
+}
+
+#  Inputs - Scheme Syllabus
+input CreateSchemeSyllabusInput {
+  category: String!
+  fileUrl: String
+  order: Int
+  subtitle: String
+  title: String!
+  year: String!
+}
+
+input CreateScholarshipInput {
+  amount: String
+  description: String
+  eligibility: String
+  name: String!
+  order: Int
+  type: ScholarshipType!
+}
+
+input CreateSettingInput {
+  category: String
+  key: String!
+  sensitivity: String
+  value: String!
+}
+
+input CreateStudentPlacementInput {
+  batch: String
+  company: String
+  deptId: ID!
+  imageUrl: String
+  package: Float
+  role: String
+  studentName: String!
+  usn: String
+}
+
+input CreateTemplateInput {
+  body_html: String
+  body_text: String
+  channel: NotificationChannel
+  name: String!
+  subject: String
+  variables: [String]
+}
+
+input CreateTenantInput {
+  config: TenantConfigInput
+  name: String!
+  owner_user_id: String
+  plan: TenantPlan
+  slug: String
+}
+
+input CreateUGCourseInput {
+  code: String
+  description: String
+  duration: String
+  name: String!
+  order: Int
+  seats: Int
+}
+
+input EnquirySubmitInput {
+  email: String!
+  message: String
+  name: String!
+  phone: String
+  program: String
+  tenantId: ID!
+}
+
+input FacultyRefInput {
+  facultyId: ID
+  facultyName: String!
+}
+
+input InviteUserInput {
+  department: String
+  email: String!
+  name: String
+  password: String!
+  role: String!
+}
+
+input PaginationInput {
+  cursor: String
+  limit: Int
+  page: Int
+}
+
+input QuietHoursInput {
+  end: String
+  start: String
+}
+
+input ReorderProgramOutcomesInput {
+  deptId: ID!
+  orderedIds: [ID!]!
+  type: String!
+}
+
+#  ─── Inputs ───────────────────────────────────────────────────────────────────
+input SaveAdmissionsOverviewInput {
+  bannerUrl: String
+  description: String
+  headline: String
+  highlights: [String]
+  imageUrl: String
+  subheadline: String
+}
+
+input SaveDeptAboutInput {
+  mission: String
+  vision: String
+}
+
+input SaveDeptBrandingInput {
+  copyrightText: String
+  departmentEmail: String
+  departmentFax: String
+  departmentLogoUrl: String
+  departmentPhone: String
+  departmentTitle: String
+  emailContact: String
+  fullAddress: String
+  hodEmail: String
+  hodPhone: String
+  linkedinUrl: String
+  mapLocationLink: String
+  twitterUrl: String
+  websiteCredits: String
+  youtubeUrl: String
+}
+
+#  ── Inputs ──────────────────────────────────────────────────────────────────
+input SaveDeptIntroductionInput {
+  departmentName: String
+  description: String
+  imageUrl: String
+  logoUrl: String
+}
+
+input SaveDeptSwotInput {
+  opportunities: [String]
+  strengths: [String]
+  threats: [String]
+  weaknesses: [String]
+}
+
+input SaveForumSectionInput {
+  deptId: ID!
+  description: String
+  title: String!
+}
+
+input SaveHodProfileInput {
+  cvUrl: String
+  designation: String
+  email: String
+  experience: String
+  imageUrl: String
+  message: String
+  name: String
+  phone: String
+  profileSummary: String
+  qualification: String
+  specialization: String
+  title: String
+}
+
+input SaveInstituteSettingsInput {
+  defaultCopyrightText: String
+  defaultWebsiteCredits: String
+  instituteLogoUrl: String
+  instituteName: String
+}
+
+input SaveProspectusInput {
+  description: String
+  fileBase64: String!
+  fileName: String!
+  title: String
+}
+
+input SavePublicationProfileInput {
+  deptId: ID!
+  facultyId: ID!
+  googleScholarLink: String
+  irinsLink: String
+}
+
+input SaveWhyEnquireInput {
+  points: [String]
+  title: String
+}
+
+input SubmitFormInput {
+  form_id: ID!
+  responses: [AWSJSON]
+}
+
+input TenantBrandingInput {
+  logo_url: String
+  primary_color: String
+}
+
+input TenantConfigInput {
+  branding: TenantBrandingInput
+  features_enabled: [String]
+  max_users: Int
+}
+
+input UpdateAcademicCalendarInput {
+  authority: AcademicCalendarAuthority
+  calendarId: ID!
+  date: AWSDateTime
+  description: String
+  fileUrl: String
+  program: AcademicCalendarProgram
+  semester: String
+  title: String
+  type: AcademicCalendarType
+  year: String
+}
+
+input UpdateAccreditationInput {
+  accreditationId: ID!
+  accreditedBy: String
+  certificateUrl: String
+  grade: String
+  name: String
+  status: String
+  validFrom: String
+  validUntil: String
+}
+
+input UpdateAccreditationRecordInput {
+  accreditationId: ID!
+  cycle: String
+  department: String
+  description: String
+  file_url: String
+  order: Int
+  program: String
+  section: String
+  sub_section: String
+  sub_sub_section: String
+  title: String
+  year: String
+}
+
+input UpdateAchievementInput {
+  achievementId: ID!
+  text: String
+  type: String
+}
+
+input UpdateAdmissionStepInput {
+  description: String
+  iconName: String
+  order: Int
+  stepId: ID!
+  title: String
+}
+
+input UpdateAdmissionsContactInput {
+  email: String
+  name: String
+  officeLocation: String
+  phone: String
+}
+
+input UpdateAdmissionsProgramInput {
+  description: String
+  duration: String
+  eligibility: String
+  level: String
+  name: String
+  order: Int
+  programId: ID!
+  seats: Int
+}
+
+input UpdateAlumniCommitteeMemberInput {
+  department: String
+  designation: String
+  memberId: ID!
+  name: String
+  order: Int
+  organization: String
+  profileImage: String
+  roleType: String
+}
+
+input UpdateAlumniContactInput {
+  contactId: ID!
+  department: String
+  designation: String
+  email: String
+  name: String
+  roleType: String
+}
+
+input UpdateAlumniCoordinatorInput {
+  coordinatorId: ID!
+  department: String
+  email: String
+  isActive: Boolean
+  name: String
+  roleType: String
+}
+
+input UpdateAlumniEventInput {
+  date: String
+  department: String
+  description: String
+  eventId: ID!
+  image: String
+  location: String
+  status: String
+  time: String
+  title: String
+}
+
+input UpdateAlumniInput {
+  alumniId: ID!
+  batch: String
+  company: String
+  department: String
+  designation: String
+  email: String
+  image: String
+  linkedin: String
+  location: String
+  name: String
+}
+
+input UpdateAlumniTimelineEntryInput {
+  description: String
+  entryId: ID!
+  isActive: Boolean
+  order: Int
+  title: String
+  year: String
+}
+
+input UpdateCommitteeMemberInput {
+  committeeMemberId: ID!
+  designation: String
+  name: String
+  order: Int
+}
+
+input UpdateDepartmentActivityInput {
+  deptActivityLogId: ID!
+  text: String
+}
+
+input UpdateDepartmentInput {
+  departmentId: ID!
+  description: String
+  established: Int
+  hod: String
+  imageUrl: String
+  name: String
+  programTypes: [String]
+  shortName: String
+  status: String
+  totalFaculty: Int
+  totalStudents: Int
+}
+
+input UpdateDeptActivityInput {
+  date: String
+  deptActivityId: ID!
+  description: String
+  name: String
+  organizer: String
+  participants: Int
+  type: String
+  venue: String
+}
+
+input UpdateDeptCourseInput {
+  batch: String
+  code: String
+  credits: Int
+  deptCourseId: ID!
+  name: String
+  program: String
+  programType: String
+  scheme: String
+  semester: Int
+  type: String
+}
+
+input UpdateDeptSlotInput {
+  courseCode: String
+  courseName: String
+  deptSlotId: ID!
+  facultyId: ID
+  type: String
+}
+
+input UpdateDeptStaffInput {
+  deptStaffId: ID!
+  designation: String
+  imageUrl: String
+  insertMode: Boolean
+  name: String
+  order: Int
+  staffType: String
+}
+
+input UpdateDeptTimetableInput {
+  academicYear: String
+  deptTimetableId: ID!
+  fileUrl: String
+  section: String
+  semester: Int
+}
+
+input UpdateDistinguishedAlumnusInput {
+  achievement: String
+  batch: String
+  currentRole: String
+  distinguishedAlumnusId: ID!
+  imageUrl: String
+  linkedInUrl: String
+  name: String
+  organization: String
+}
+
+input UpdateEligibilityEntryInput {
+  description: String
+  entryId: ID!
+  order: Int
+  title: String
+}
+
+input UpdateEnquiryCategoryInput {
+  categoryId: ID!
+  description: String
+  title: String
+}
+
+input UpdateEventInput {
+  approvalStatus: String
+  date: String
+  department: String
+  description: String
+  endDate: String
+  endTime: String
+  eventId: ID!
+  images: [String]
+  isMultiDay: Boolean
+  level: String
+  pinned: Boolean
+  startDate: String
+  startTime: String
+  status: String
+  time: String
+  title: String
+  venue: String
+}
+
+input UpdateFacultyInput {
+  cvUrl: String
+  department: String
+  deptId: ID
+  designation: String
+  facultyId: ID!
+  insertMode: Boolean
+  name: String
+  order: Int
+  profileImage: String
+  status: String
+}
+
+input UpdateFacultyResearchSummaryInput {
+  courseWorkCompleted: Boolean
+  facultyResearchSummaryId: ID!
+  finalThesisSubmitted: Boolean
+  guideDesignation: String
+  guideInstitution: String
+  guideName: String
+  guideType: String
+  prePhDVivaVoce: Boolean
+  remarks: String
+  researchArea: String
+  researchStatus: String
+  thesisDocumentUrl: String
+  thesisTitle: String
+  university: String
+  yearOfDegreeAwarded: Int
+  yearOfRegistration: Int
+}
+
+input UpdateFeeDocumentInput {
+  feeDocId: ID!
+  fileBase64: String
+  fileName: String
+  title: String
+}
+
+input UpdateForumEventInput {
+  attachmentUrl: String
+  description: String
+  forumEventId: ID!
+  title: String
+}
+
+input UpdateGalleryPhotoInput {
+  capturedAt: String
+  category: String
+  galleryPhotoId: ID!
+  imageUrl: String
+  title: String
+}
+
+input UpdateImportantDateInput {
+  category: String
+  date: String
+  dateId: ID!
+  description: String
+  event: String
+}
+
+input UpdateInfoBlockInput {
+  blockId: ID!
+  description: String
+  type: InfoBlockType
+}
+
+input UpdateInnovativeTeachingInput {
+  description: String
+  faculties: [FacultyRefInput]
+  imageUrls: [String]
+  innovativeTeachingId: ID!
+  pdfUrl: String
+}
+
+input UpdateLearningMaterialInput {
+  courseCode: String
+  courseName: String
+  fileUrl: String
+  learningMaterialId: ID!
+  title: String
+  type: String
+}
+
+input UpdateNewsletterInput {
+  fileUrl: String
+  newsletterId: ID!
+  year: String
+}
+
+input UpdatePGCourseInput {
+  code: String
+  courseId: ID!
+  description: String
+  duration: String
+  name: String
+  order: Int
+  seats: Int
+}
+
+input UpdatePatentInput {
+  patentId: ID!
+  text: String!
+}
+
+input UpdatePhdGuideInput {
+  facultyName: String
+  ongoingScholars: Int
+  phdGuideId: ID!
+  recognizedYear: Int
+  scholarsGuided: Int
+  university: String
+}
+
+input UpdatePhdScholarInput {
+  courseWorkCompleted: Boolean
+  department: String
+  finalThesisSubmitted: Boolean
+  institution: String
+  phdScholarId: ID!
+  prePhdViva: Boolean
+  scholarName: String
+  status: String
+  thesisTitle: String
+  yearOfDegreeAwarded: Int
+  yearOfRegistration: Int
+}
+
+input UpdatePlacementOverviewInput {
+  academicYear: String
+  companiesVisited: Int
+  highestPackage: String
+  placementOverviewId: ID!
+  studentsInCampus: Int
+  studentsOffCampus: Int
+}
+
+input UpdatePreferenceInput {
+  channels: ChannelPreferenceInput
+  quiet_hours: QuietHoursInput
+  user_id: String
+}
+
+input UpdateProgramOutcomeInput {
+  order: Int
+  programOutcomeId: ID!
+  statement: String
+}
+
+input UpdateRankHolderInput {
+  branch: String
+  program: AcademicCalendarProgram
+  rank: String
+  rankId: ID!
+  rankOrder: Int
+  studentName: String
+  usn: String
+  year: String
+}
+
+input UpdateResearchGrantInput {
+  researchGrantId: ID!
+  text: String!
+}
+
+input UpdateResultAnalysisInput {
+  batch: String
+  graphImageUrl: String
+  pdfUrl: String
+  resultAnalysisId: ID!
+  semester: Int
+  title: String
+}
+
+input UpdateRoleInput {
+  description: String
+  name: String
+  permissions: [String!]
+}
+
+#  Inputs - Rules & Regulations
+input UpdateRulesRegulationsInput {
+  attendanceFile: String
+  attendanceText: String
+  disciplineFile: String
+  disciplineText: String
+  serviceRulesFile: String
+  serviceRulesText: String
+}
+
+input UpdateSchemeSyllabusInput {
+  category: String
+  fileUrl: String
+  order: Int
+  subtitle: String
+  syllabusId: ID!
+  title: String
+  year: String
+}
+
+input UpdateScholarshipInput {
+  amount: String
+  description: String
+  eligibility: String
+  name: String
+  order: Int
+  scholarshipId: ID!
+  type: ScholarshipType
+}
+
+input UpdateSettingInput {
+  category: String
+  sensitivity: String
+  value: String!
+}
+
+input UpdateStudentPlacementInput {
+  batch: String
+  company: String
+  imageUrl: String
+  package: Float
+  role: String
+  studentName: String
+  studentPlacementId: ID!
+  usn: String
+}
+
+input UpdateTenantInput {
+  config: TenantConfigInput
+  name: String
+  plan: TenantPlan
+  slug: String
+}
+
+input UpdateUGCourseInput {
+  code: String
+  courseId: ID!
+  description: String
+  duration: String
+  name: String
+  order: Int
+  seats: Int
+}
+
+input UpdateUserInput {
+  department: String
+  name: String
+  profile: AWSJSON
+  role: String
+  status: UserStatus
+}
+
+input UpsertAlumniDeanMessageInput {
+  department: String
+  designation: String
+  image: String
+  isActive: Boolean
+  message: String
+  name: String
+  role: String
+}
+
+input UpsertAlumniRegistrationSettingsInput {
+  description: String
+  registrationLink: String
+  title: String
+}
+
+input UpsertAlumniVisionMissionInput {
+  mission: String
+  objectives: String
+  vision: String
+}

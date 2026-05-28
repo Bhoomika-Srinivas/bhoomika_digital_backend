@@ -1,0 +1,1 @@
+{"errorType":"Error","errorMessage":"Tenant not found","trace":["Error: Tenant not found","    at Runtime.handler (/opt/nodejs/middleware/with-cognito-error-handler.js:22:13)","    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)"]}
