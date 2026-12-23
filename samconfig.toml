@@ -1,12 +1,12 @@
 version = 0.1
 
 [default.deploy.parameters]
-stack_name = "myapp-dev"
+stack_name = "bhoomika-digital-dev"
 resolve_s3 = true
-s3_prefix = "myapp-dev"
+s3_prefix = "bhoomika-digital-dev"
 region = "ap-south-1"
 capabilities = "CAPABILITY_IAM CAPABILITY_NAMED_IAM CAPABILITY_AUTO_EXPAND"
-parameter_overrides = "ProjectName=\"myapp\" Environment=\"dev\""
+parameter_overrides = "ProjectName=\"bhoomika-digital\" Environment=\"dev\""
 image_repositories = []
 confirm_changeset = true
 disable_rollback = true
@@ -15,12 +15,12 @@ disable_rollback = true
 [default.global.parameters]
 region = "ap-south-1"
 [prod.deploy.parameters]
-stack_name = "myapp-prod"
+stack_name = "bhoomika-digital-prod"
 resolve_s3 = true
-s3_prefix = "myapp-prod"
+s3_prefix = "bhoomika-digital-prod"
 region = "ap-south-1"
 capabilities = "CAPABILITY_IAM CAPABILITY_NAMED_IAM CAPABILITY_AUTO_EXPAND"
-parameter_overrides = "ProjectName=\"myapp\" Environment=\"prod\""
+parameter_overrides = "ProjectName=\"bhoomika-digital\" Environment=\"prod\""
 image_repositories = []
 
 [test-app.deploy.parameters]

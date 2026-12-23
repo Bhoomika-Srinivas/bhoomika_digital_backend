@@ -2,7 +2,7 @@
 # Used by scripts/compose-template.sh. Edit to enable/disable modules.
 # project_name and environment can be overridden by samconfig.toml at deploy time.
 
-project_name: myapp
+project_name: bhoomika-digital
 environment: dev
 
 core_modules:

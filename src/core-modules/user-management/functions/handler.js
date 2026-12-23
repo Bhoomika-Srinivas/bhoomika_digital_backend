@@ -277,7 +277,7 @@ async function inviteUser(ctx, args) {
       email: input.email,
       password: input.password,
       role: role.name,
-      collegeName: process.env.COLLEGE_NAME || 'the platform',
+      collegeName: process.env.BUSINESS_NAME || 'Bhoomika Digital',
       appUrl: process.env.APP_URL || 'https://yourdomain.com',
     });
   } catch (emailErr) {
