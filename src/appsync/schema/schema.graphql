@@ -43,7 +43,6 @@ type Query {
   listWorkflows(pagination: PaginationInput): WorkflowDefinitionConnection
   listWorkflowInstances(workflow_id: ID, pagination: PaginationInput): WorkflowInstanceConnection
 }
-
 type Mutation {
   _empty: String
   createForm(input: CreateFormInput!): FormDefinition
@@ -68,7 +67,6 @@ type Mutation {
   assignRole(user_id: String!, role_id: String!): MutationResponse
   removeRole(user_id: String!, role_id: String!): MutationResponse
 }
-
 
 # module: audit-log
 type AuditEntry {
@@ -478,4 +476,5 @@ type WorkflowInstanceConnection {
   nextCursor: String
   pageInfo: PageInfo
 }
-
+
+

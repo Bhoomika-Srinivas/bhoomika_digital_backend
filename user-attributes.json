@@ -1,7 +1,7 @@
 [
-  { "Name": "email", "Value": "test@myapp.com" },
+  { "Name": "email", "Value": "test@example.com" },
   { "Name": "email_verified", "Value": "true" },
   { "Name": "custom:tenant_id", "Value": "tenant1" },
-  { "Name": "custom:permissions", "Value": "[\"faculty:faculty:create\",\"faculty:faculty:read\",\"faculty:faculty:list\",\"faculty:faculty:update\",\"faculty:faculty:delete\"]" },
+  { "Name": "custom:permissions", "Value": "[\"user:*:*\"]" },
   { "Name": "custom:roles", "Value": "[\"admin\"]" }
 ]

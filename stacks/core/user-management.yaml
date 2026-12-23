@@ -14,7 +14,7 @@
           BREVO_USER: !Sub '{{resolve:ssm:/${ProjectName}/${Environment}/brevo-user}}'
           BREVO_PASS: !Sub '{{resolve:ssm:/${ProjectName}/${Environment}/brevo-pass}}'
           BREVO_FROM: !Sub '{{resolve:ssm:/${ProjectName}/${Environment}/brevo-from}}'
-          COLLEGE_NAME: !Sub '{{resolve:ssm:/${ProjectName}/${Environment}/college-name}}'
+          BUSINESS_NAME: 'Bhoomika Digital'
           APP_URL: !Sub '{{resolve:ssm:/${ProjectName}/${Environment}/app-url}}'
       Policies:
         - EventBridgePutEventsPolicy:

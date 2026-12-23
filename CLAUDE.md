@@ -44,7 +44,7 @@ This is an AWS SAM-based multi-tenant SaaS backend using AppSync (GraphQL) + Lam
 ### Module Types
 
 - **Core modules** (`src/core-modules/`): tenant-management, user-management, audit-log, notification-management, storage-management, form-management, workflow-management
-- **App modules** (`src/app-modules/`): department-management, dept-info-management, dept-branding-management, dept-people-management, dept-academics-management, dept-research-management, dept-activities-management, faculty-management, alumni-management, events-management, accreditations-management, admissions-management
+- **App modules** (`src/app-modules/`): none yet. Bhoomika Digital business modules (products, orders, quotations) will live here.
 
 ### Request Flow
 
@@ -112,7 +112,7 @@ const { handler } = require('../../../../src/app-modules/<module>/functions/hand
 | Variable | Description |
 |---|---|
 | `STAGE` | `dev` / `staging` / `prod` |
-| `PROJECT_NAME` | Project identifier (e.g., `myapp`) |
+| `PROJECT_NAME` | Project identifier (e.g., `bhoomika-digital`) |
 | `EVENT_BUS_NAME` | EventBridge custom bus name |
 | `MONGODB_SSM_PARAM_NAME` | SSM path for MongoDB URI |
 | `AWS_SAM_LOCAL` | Set to `TRUE` for local dev; uses `MONGODB_URI` directly |

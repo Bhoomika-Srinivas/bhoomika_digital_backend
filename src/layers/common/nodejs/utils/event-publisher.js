@@ -3,7 +3,7 @@ const { withRetry } = require('./retry');
 
 const client = new EventBridgeClient({ region: process.env.AWS_REGION });
 const EVENT_BUS_NAME = process.env.EVENT_BUS_NAME;
-const PROJECT_NAME = process.env.PROJECT_NAME || 'myapp';
+const PROJECT_NAME = process.env.PROJECT_NAME || 'bhoomika-digital';
 
 /**
  * Publish an event to the custom EventBridge bus.
